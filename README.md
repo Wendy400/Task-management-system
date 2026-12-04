@@ -24,7 +24,7 @@ TaskManagement/
 │
 ├── main.py
 │
-└── TaskManager/
+└── task_manager/
     ├── __init__.py
     ├── task_utils.py
     └── validation.py
