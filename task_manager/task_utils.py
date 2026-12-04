@@ -13,17 +13,14 @@ tasks = []
 # Implement add_task function
 def add_task(title, description, due_date):
      # Validate the information
-    if not validate_task_title(title):
-        print("Error: Task title cannot be empty.")
-        return
+    try:
+        validate_task_title(title)
+        validate_task_description(description)
+        validate_due_date(due_date)
 
-    if not validate_task_description(description):
-        print("Error: Task description cannot be empty.")
-        return
-
-    if not validate_due_date(due_date):
-        print("Error: Invalid date. Use YYYY-MM-DD.")
-        return
+    except ValueError as error:
+        print("Error:", error)
+        return    
 
     # Create a task dictionary
     task = {
